@@ -1,3 +1,16 @@
 <resources>
-    <string name="app_name">hw_2</string>
+    <string name="app_name">GIF Лента</string>
+    <string name="feed_title">Популярные GIF</string>
+    <string name="retry">Повторить</string>
+    <string name="loading_more">Загружаем ещё…</string>
+    <string name="page_error">Не удалось загрузить следующую страницу</string>
+    <string name="error_network">Не удалось загрузить данные. Проверьте подключение к интернету и попробуйте снова</string>
+    <string name="error_no_api_key">Не задан API-ключ. Добавьте GIPHY_API_KEY в local.properties</string>
+    <string name="error_empty">Сервер не вернул ни одной картинки</string>
+    <string name="offline_cache_message">Нет сети - показаны сохранённые данные</string>
+    <string name="gif_position_message">Картинка №%1$d</string>
+    <string name="gif_position_with_title_message">Картинка №%1$d: %2$s</string>
+    <string name="gif_content_description">GIF</string>
+    <string name="giphy_rating" translatable="false">g</string>
+    <string name="feed_cache_file" translatable="false">feed_cache.json</string>
 </resources>

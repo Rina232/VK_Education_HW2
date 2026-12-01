@@ -9,7 +9,6 @@ import java.io.File
 import java.io.IOException
 
 class GifCache(context: Context) {
-
     private val file = File(context.filesDir, context.getString(R.string.feed_cache_file))
     private val gson = Gson()
 

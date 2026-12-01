@@ -11,6 +11,8 @@
     <string name="gif_position_message">Картинка №%1$d</string>
     <string name="gif_position_with_title_message">Картинка №%1$d: %2$s</string>
     <string name="gif_content_description">GIF</string>
+    <string name="delete">Удалить</string>
+    <string name="restore">Восстановить</string>
     <string name="giphy_rating" translatable="false">g</string>
     <string name="feed_cache_file" translatable="false">feed_cache.json</string>
 </resources>

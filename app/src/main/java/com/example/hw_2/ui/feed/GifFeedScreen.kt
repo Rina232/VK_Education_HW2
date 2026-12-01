@@ -13,8 +13,11 @@ import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridS
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -39,6 +42,7 @@ fun GifFeedScreen(viewModel: GifFeedViewModel) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val offlineText = stringResource(R.string.offline_cache_message)
+    val deleteText = stringResource(R.string.delete)
 
     LaunchedEffect(state.showOfflineMessage) {
         if (state.showOfflineMessage) {
@@ -48,7 +52,16 @@ fun GifFeedScreen(viewModel: GifFeedViewModel) {
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text(text = stringResource(R.string.feed_title)) }) },
+        topBar = {
+            TopAppBar(
+                title = { Text(text = stringResource(R.string.feed_title)) },
+                actions = {
+                    TextButton(onClick = { viewModel.restoreLastDeleted() }) {
+                        Text(text = stringResource(R.string.restore))
+                    }
+                }
+            )
+        },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
         Box(
@@ -75,7 +88,14 @@ fun GifFeedScreen(viewModel: GifFeedViewModel) {
                         }
                         scope.launch {
                             snackbarHostState.currentSnackbarData?.dismiss()
-                            snackbarHostState.showSnackbar(message)
+                            val result = snackbarHostState.showSnackbar(
+                                message = message,
+                                actionLabel = deleteText,
+                                duration = SnackbarDuration.Short
+                            )
+                            if (result == SnackbarResult.ActionPerformed) {
+                                viewModel.deleteItem(item)
+                            }
                         }
                     }
                 )

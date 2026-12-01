@@ -64,7 +64,9 @@ class GifFeedViewModel(application: Application) : AndroidViewModel(application)
             try {
                 val newItems = repository.loadPage(offset)
                 offset += pageSize
-                val allItems = (_state.value.items + newItems).distinctBy { it.id }
+                val deletedIds = _state.value.deletedItems.map { it.id }
+                val visibleNewItems = newItems.filter { it.id !in deletedIds }
+                val allItems = (_state.value.items + visibleNewItems).distinctBy { it.id }
                 repository.saveToCache(allItems)
                 _state.value = _state.value.copy(
                     items = allItems,
@@ -82,6 +84,29 @@ class GifFeedViewModel(application: Application) : AndroidViewModel(application)
     fun retryPage() {
         _state.value = _state.value.copy(pageError = false)
         loadMore()
+    }
+
+    fun deleteItem(item: GifItem) {
+        val current = _state.value
+        if (current.items.none { it.id == item.id }) return
+        _state.value = current.copy(
+            items = current.items.filter { it.id != item.id },
+            deletedItems = current.deletedItems + item
+        )
+    }
+
+    fun restoreLastDeleted() {
+        val current = _state.value
+        val lastDeleted = current.deletedItems.lastOrNull() ?: return
+        val newItems = if (current.items.any { it.id == lastDeleted.id }) {
+            current.items
+        } else {
+            current.items + lastDeleted
+        }
+        _state.value = current.copy(
+            items = newItems,
+            deletedItems = current.deletedItems.dropLast(1)
+        )
     }
 
     fun offlineMessageShown() {
